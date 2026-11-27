@@ -1,263 +1,445 @@
-<div align="center">
+# 🔴 MEDIROZA // WEB APPLICATION SECURITY ASSESSMENT
+### NETWORKWALKS — WEEK 04
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:0D1117,25:00D9FF,50:7B2FF7,75:FF2E63,100:FFD23F&text=PASSWORD%20CRACKING%20LABS&fontSize=40&fontColor=FFFFFF&fontAlignY=38&desc=HASHES%20%7C%20WORDLISTS%20%7C%20CYBERSECURITY%20HANDS-ON&descSize=14&descAlignY=58&animation=fadeIn" width="100%"/>
+<p align="center">
+  <img src="https://img.shields.io/badge/NETWORKWALKS-CYBERSECURITY-00A878?style=for-the-badge">
+  <img src="https://img.shields.io/badge/KALI_LINUX-SECURITY_LAB-183B56?style=for-the-badge">
+  <img src="https://img.shields.io/badge/PROJECT-WEEK_04-red?style=for-the-badge">
+  <img src="https://img.shields.io/badge/ASSESSMENT-BLACK_BOX-orange?style=for-the-badge">
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Cracking+PDFs+with+John+The+Ripper+%26+Hash+Tools;Understanding+Hashes+%7C+Wordlists+%7C+Dictionary+Attacks;Hands-On+Labs+at+Networkwalks+Academy;Building+a+Cybersecurity+Mindset+One+Flag+at+a+Time" />
-
-<br/>
-
-<img src="https://img.shields.io/badge/LEVEL-Beginner%20to%20Intermediate-00D9FF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/PLATFORM-Kali%20Linux-7B2FF7?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/TOOLS-JTR%20%7C%20Johnny%20%7C%20Networkwalks-FF2E63?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/STATUS-3%20Flags%20Captured-FFD23F?style=for-the-badge"/>
-
-</div>
-
----
-
-## 👨‍💻 About This Repository
-
-Welcome to **Password Cracking Labs** — a hands-on learning repository documenting my journey through password auditing and cracking, built as part of the **Cybersecurity & Ethical Hacking** training program at **Networkwalks Academy**, under the guidance of **Waqas Karim (CCIE)**.
-
-This repo covers:
-
-- Extracting password hashes from locked PDF files
-- Using **John the Ripper (JTR)** and its GUI **Johnny**
-- Using Networkwalks' own **Hash Calculator** and **Password Cracker** web tools
-- Running dictionary-based attacks against real locked PDFs
-- Capturing and documenting flags from each cracked file
-- Understanding hashing vs. encryption at a conceptual level
-
-**My goal:** Learn how real-world password auditing works, understand hash extraction and cracking techniques, and build strong fundamentals in cybersecurity through practice.
-
-> Learn it. Crack it. Document it. Share it.
+<p align="center">
+  <b>MEDIROZA GENERAL HOSPITAL</b><br>
+  Penetration Testing & Vulnerability Assessment
+</p>
 
 ---
 
-## ⚡ Why Password Cracking Matters
+> Discover. Analyze. Document. Secure.
 
-Password cracking is the process of recovering a password from stored data or a protected file. Security professionals use it to test password strength and show why weak passwords put systems at risk.
+# 👨‍💻 01 // ANALYST PROFILE
 
-When a file like a PDF, ZIP, or Office document is locked, its password is stored as a **hash** — a scrambled value representing the real password. To recover it:
-
-1. Extract the hash from the locked file (`$pdf$...` format, pdf2john/hashcat-compatible)
-2. Run it through a cracking tool with a wordlist
-3. The tool tries candidates until it finds a match
-
-**Fact:** A simple 8-character lowercase password can be cracked in minutes. A strong 12+ character mixed password can take years.
-
----
-
-## 🧠 Learning Roadmap
-
-| Stage | Topics Covered |
+| Parameter | Details |
 |---|---|
-| 🟢 Beginner | Hashing basics, encryption vs. hashing, tool installation |
-| 🟢 Beginner | Extracting hashes from locked PDFs |
-| 🔵 Intermediate | Dictionary attacks using JTR & Johnny GUI |
-| 🔵 Intermediate | Using browser-based cracking tools (no install) |
-| 🟣 Advanced | Custom wordlists & cracking strategy |
-| 🔴 Practical | Capturing flags & documenting results |
+| Security Analyst | MOHIT KUMAR |
+| Organization | NetworkWalks |
+| Project | Week 04 |
+| Client | Mediroza General Hospital |
+| Assessment Type | Black-Box Pentest |
+| Target | https://medirozahospital.com |
+| Duration | 5 Days |
+| Operating System | Kali Linux |
+
+# 🎯 02 // PROJECT OVERVIEW
+
+This project is part of the NetworkWalks cybersecurity training program.
+
+The objective is to perform a structured black-box penetration testing assessment of the Mediroza General Hospital web application.
+
+The assessment focuses on identifying potential security weaknesses, examining document encryption, investigating sensitive information exposure and preparing a professional penetration testing report.
+
+### Project Objectives
+
+- Perform target reconnaissance.
+- Identify exposed application entry points.
+- Examine authentication and access-control mechanisms.
+- Analyse the security of three assigned PDF documents.
+- Investigate the assigned information exposure scenarios.
+- Document findings with supporting evidence.
+
+# 🛠️ 03 // SECURITY TOOLKIT
+
+Tools used during the assessment:
+
+| Tool | Purpose |
+|---|---|
+| Kali Linux | Testing environment |
+| WHOIS | Domain registration lookup |
+| DIG | DNS enumeration |
+| NSLOOKUP | DNS resolution |
+| cURL | HTTP header analysis |
+| WhatWeb | Website technology fingerprinting |
+| Burp Suite | Web application traffic analysis |
+| John the Ripper | Document password security assessment |
+| PDF Utilities | PDF inspection |
+
+*Tools in later milestones will be documented as they are actually used.*
 
 ---
 
-## 🛠️ Tools & Environment
+# 🔍 04 // MILESTONE 01 — INITIAL ACCESS & RECONNAISSANCE
 
-- **Kali Linux** (running in Oracle VirtualBox)
-- **John the Ripper (JTR)** — https://www.openwall.com/john/
-- **Johnny** (GUI for JTR) — https://openwall.info/wiki/john/johnny
-- **Networkwalks Hash Calculator** — https://networkwalks.com/hash-calculator/
-- **Networkwalks Password Cracker** — https://networkwalks.com/password-cracker/
-- **Online PDF Hash Extractor** — https://www.onlinehashcrack.com/tools-pdf-hash-extractor.php
+<details>
+<summary><b>Phase Objective</b></summary>
 
----
+Perform reconnaissance, identify exposed entry points, analyse authentication mechanisms and investigate the assigned PDF reports.
 
-## 🔐 Understanding Hashes vs. Encryption
+</details>
 
-| Concept | Direction | Purpose |
-|---|---|---|
-| Encryption | Two-way (reversible with key) | Protect sensitive information |
-| Hashing | One-way (not reversible) | Validate / verify information |
+## 4.1 — DOMAIN INFORMATION GATHERING
 
-A locked PDF stores its password as a hash. The cracking tool doesn't "decrypt" the password — it hashes candidate guesses and compares them against the stored hash until a match is found.
+### WHOIS Lookup
 
----
-
-## ⚔️ Lab Workflow
-
-### Method 1 — John the Ripper + Johnny (GUI)
+**Command:**
 
 ```bash
-# Extract hash from PDF (via pdf2john or online extractor)
-# Save it into a text file
-echo '$pdf$...' > hash1.txt
-
-# Open Johnny, load John the Ripper executable, open hash1.txt
-# Start the attack
+whois $TARGET
 ```
 
-### Method 2 — Networkwalks Browser Tools (No Install)
+**Purpose:**
 
-```text
-1. Open https://networkwalks.com/hash-calculator/
-2. Upload the locked PDF → extract the $pdf$ hash
-3. Copy the hash
-4. Open https://networkwalks.com/password-cracker/
-5. Paste the hash → Start Cracking
-6. Password is revealed on screen
-```
+Collect publicly available domain registration information.
 
-### General Dictionary Attack Workflow
+**Observations:**
+- Registrar: NameCheap, Inc.
+- Domain: MEDIROZAHOSPITAL.COM
+- Registrar WHOIS Server: whois.namecheap.com
+- Nameservers: DNS1 and DNS2 Namecheap Hosting.
+- Domain Status: clientTransferProhibited.
 
-```mermaid
-flowchart TD
-    A["Start: Locked PDF File"] --> B["Extract Hash ($pdf$...)"]
-    B --> C["Choose Cracking Tool"]
-    C --> D{"JTR / Johnny or Networkwalks Web Tool?"}
-    D -->|JTR| E["Save hash to .txt + Run Johnny"]
-    D -->|Web Tool| F["Paste hash into Password Cracker"]
-    E --> G["Run Dictionary Attack"]
-    F --> G
-    G --> H{"Match Found?"}
-    H -->|Yes| I["Password Cracked ✔"]
-    H -->|No| J["Try Bigger Wordlist"]
-    J --> G
-    I --> K["Open PDF with Password"]
-    K --> L["Capture the Flag 🚩"]
-```
+**Evidence:**
+
+![WHOIS Lookup](Evidence/01-whois.webp)
 
 ---
 
-## 🚩 Captured Flags — Lab Results
+## 4.2 — DNS ENUMERATION
 
-Three locked PDFs were cracked across different modules of this project. Each one revealed a unique flag upon successful password recovery.
+### DIG Command
 
-### Flag 1 — My Locked PDF1.pdf
-Cracked using **Networkwalks Hash Calculator + Password Cracker**
+**Command:**
 
-![Flag 1 Screenshot](./flag1-pdf1.png)
-
-```
-nw{cybersecurity_flag_captured_2608}
+```bash
+dig $TARGET
 ```
 
-### Flag 2 — My Locked PDF2.pdf
-Cracked using **John the Ripper (JTR) via Johnny GUI** on Kali Linux
+**Purpose:**
 
-![Flag 2 Screenshot](./flag2-pdf2.png)
+Retrieve DNS information and identify the target's IPv4 address.
 
-```
-nw{networkwalks_persistence_jtr_270521}
-```
+**Observations:**
+- Query Status: NOERROR
+- A Record: `199.188.201.16`
+- DNS Nameservers identified.
+- DNS query completed successfully.
 
-### Flag 3 — My Locked PDF3.pdf
-Cracked using a **dictionary/wordlist attack**
+**Evidence:**
 
-![Flag 3 Screenshot](screenshots/flag3-pdf3.png)
-
-```
-nw{networkwalks_flag_260821_1}
-```
+![DIG DNS Enumeration](Evidence/02-dig.webp)
 
 ---
 
-## 📂 Repository Structure
+## 4.3 — DNS RESOLUTION
+
+### NSLOOKUP Command
+
+**Command:**
+
+```bash
+nslookup $TARGET
+```
+
+**Purpose:**
+
+Verify the IP address associated with the target domain.
+
+**Observation:**
 
 ```text
-password-cracking-labs/
+Name: medirozahospital.com
+Address: 199.188.201.16
+```
+
+The IP address matched the result obtained through DIG.
+
+**Evidence:**
+
+![NSLOOKUP](Evidence/03-nslookup-curl-whatweb.webp)
+
+---
+
+## 4.4 — HTTP HEADER ANALYSIS
+
+### cURL Command
+
+**Command:**
+
+```bash
+curl -I https://$TARGET
+```
+
+**Purpose:**
+
+Inspect HTTP response headers and identify publicly disclosed server information.
+
+**Observations:**
+- HTTP Status: 200
+- Protocol: HTTP/2
+- Content-Type: text/html
+- Server: LiteSpeed
+- X-Turbo-Charged-By: LiteSpeed
+
+**Evidence:**
+
+![CURL HTTP Headers](Evidence/03-nslookup-curl-whatweb.webp)
+
+---
+
+## 4.5 — WEB TECHNOLOGY FINGERPRINTING
+
+### WhatWeb Command
+
+**Command:**
+
+```bash
+whatweb https://$TARGET
+```
+
+**Purpose:**
+
+Identify technologies and server information exposed by the website.
+
+**Observations:**
+- Web Server: LiteSpeed
+- HTML5 detected.
+- IP Address: `199.188.201.16`
+- HTTP Response: 403 Forbidden.
+
+**Additional Observation:**
+
+The cURL request returned HTTP 200, while WhatWeb reported HTTP 403. This difference is recorded for further investigation.
+
+**Evidence:**
+
+![WhatWeb Fingerprinting](Evidence/03-nslookup-curl-whatweb.webp)
+
+---
+
+## 4.6 — RECONNAISSANCE SUMMARY
+
+| Assessment | Result |
+|---|---|
+| WHOIS | Namecheap Registrar |
+| DIG | DNS A Record Identified |
+| NSLOOKUP | IP Resolution Successful |
+| cURL | HTTP/2 200 |
+| WhatWeb | HTTP 403 |
+| Identified IP | 199.188.201.16 |
+| Web Server | LiteSpeed |
+
+### M1 Progress
+
+Initial domain and web reconnaissance completed. Further activities include authentication analysis, access-control assessment and investigation of the three assigned PDF reports.
+
+---
+
+# 🔐 05 // MILESTONE 02 — DATA EXTRACTION & PDF SECURITY
+
+### Objective
+
+Analyse the encryption and password protection of all three retrieved PDF documents.
+
+### Assessment Activities
+
+- Examine the encryption of each PDF.
+- Analyse document security properties.
+- Perform authorised document-security testing.
+- Validate the results for all three files.
+- Record evidence of successful access.
+
+### DIGITAL EVIDENCE
+
+**PDF Document 01**
+
+![PDF 01](Evidence/05-document-01.webp)
+
+**PDF Document 02**
+
+![PDF 02](Evidence/06-document-02.webp)
+
+**PDF Document 03**
+
+![PDF 03](Evidence/07-document-03.webp)
+
+### Deliverable
+
+Documented results for all three PDF documents with appropriate proof of successful validation.
+
+---
+
+# 🗃️ 06 // MILESTONE 03 — CRITICAL DATA EXPOSURE
+
+### Objective
+
+Investigate the assigned critical information exposure on the client server.
+
+### Assessment Activities
+
+- Analyse previously collected evidence.
+- Examine document properties and metadata.
+- Investigate server-side information exposure.
+- Identify the assigned employee salary information exposure.
+- Investigate hospital shareholder details.
+- Document evidence and potential impact.
+
+### DIGITAL EVIDENCE
+
+**Server Analysis**
+
+![Server Analysis](Evidence/08-server-analysis.webp)
+
+**Metadata Investigation**
+
+![Metadata Analysis](Evidence/09-metadata.webp)
+
+**Employee Information — Redacted**
+
+![Employee Exposure](Evidence/10-employee-exposure.webp)
+
+**Shareholder Information — Redacted**
+
+![Shareholder Exposure](Evidence/11-shareholder-exposure.webp)
+
+### Deliverable
+
+Documented evidence of the exposure and a readable, appropriately redacted summary.
+
+---
+
+# 📊 07 // MILESTONE 04 — PROFESSIONAL PENTEST REPORT
+
+### Objective
+
+Prepare a complete professional penetration testing report.
+
+### Report Structure
+
+| No. | Section |
+|---|---|
+| 01 | Executive Summary |
+| 02 | Scope and Methodology |
+| 03 | Findings and Proof of Exploitation |
+| 04 | Risk Rating |
+| 05 | Recommendations and Remediation |
+
+### Reporting Requirements
+
+- Document identified security weaknesses.
+- Include supporting screenshots.
+- Explain the potential impact.
+- Assign appropriate severity ratings.
+- Provide actionable remediation recommendations.
+
+### Deliverable
+
+A complete professional penetration testing report submitted to the instructor.
+
+---
+
+# 🚨 08 // RISK ASSESSMENT MATRIX
+
+| Vulnerability Category | Severity |
+|---|---|
+| Authentication Weakness | Pending Validation |
+| Access Control Issues | Pending Validation |
+| PDF Document Protection | Pending Validation |
+| Sensitive Information Exposure | Pending Validation |
+| Server Misconfiguration | Pending Validation |
+
+### Risk Classification
+
+- 🔴 Critical
+- 🟠 High
+- 🟡 Medium
+- 🟢 Low
+- ⚪ Informational
+
+*Final severity ratings will be based on verified findings and their actual impact.*
+
+---
+
+# 🛡️ 09 // SECURITY RECOMMENDATIONS
+
+| Security Area | Recommended Action |
+|---|---|
+| Authentication | Implement strong authentication |
+| Authorization | Apply server-side access controls |
+| PDF Security | Use modern encryption |
+| Input Validation | Validate user inputs |
+| Server Security | Restrict sensitive file access |
+| Information Exposure | Prevent unintended data disclosure |
+| Monitoring | Enable security logging |
+
+---
+
+# 🧠 10 // KEY LEARNING OUTCOMES
+
+During this project, I am developing practical skills in:
+
+- Black-box penetration testing.
+- Domain and DNS reconnaissance.
+- HTTP request and response analysis.
+- Web technology fingerprinting.
+- Authentication and access-control testing.
+- PDF encryption analysis.
+- Sensitive information exposure assessment.
+- Vulnerability classification.
+- Professional security reporting.
+
+---
+
+# 📁 11 // PROJECT STRUCTURE
+
+```text
+MEDIROZA-PENTEST/
 │
 ├── README.md
 │
-├── screenshots/
-│   ├── flag1-pdf1.png
-│   ├── flag2-pdf2.png
-│   ├── flag3-pdf3.png
-│   ├── hash-extraction.png
-│   └── johnny-gui-attack.png
-│
-├── module-1-networkwalks-tools/
-│   └── notes.md
-│
-├── module-2-jtr-johnny/
-│   └── notes.md
-│
-└── module-3-dictionary-attack/
-    └── notes.md
+└── Evidence/
+    │
+    ├── 01-whois.webp
+    ├── 02-dig.webp
+    ├── 03-nslookup-curl-whatweb.webp
+    │
+    ├── 05-document-01.webp
+    ├── 06-document-02.webp
+    ├── 07-document-03.webp
+    │
+    ├── 08-server-analysis.webp
+    ├── 09-metadata.webp
+    ├── 10-employee-exposure.webp
+    └── 11-shareholder-exposure.webp
 ```
 
 ---
 
-## 📋 Quick Command Cheat Sheet
+# ⚖️ 12 // ETHICAL DISCLAIMER
 
-| Command / Action | Purpose |
-|---|---|
-| Upload PDF → Hash Calculator | Extract `$pdf$` hash |
-| Paste hash → Password Cracker | Run dictionary attack online |
-| `Open password file` in Johnny | Load extracted hash into JTR |
-| `Start new attack` in Johnny | Begin cracking with JTR |
-| `john --show hash1.txt` | Display cracked password (CLI) |
+This repository documents an educational penetration testing project assigned by NetworkWalks.
+
+All security testing must remain within the explicitly authorized scope.
+
+No confidential patient information, passwords, personal records or private credentials should be published in this repository.
 
 ---
 
-## 📈 Learning Progress
+# 👨‍💻 ABOUT ME
 
-| Topic | Status |
-|---|---|
-| Hashing vs Encryption concepts | ✅ |
-| Extracting hash from locked PDF | ✅ |
-| Cracking with Networkwalks tools | ✅ |
-| Cracking with JTR + Johnny | ✅ |
-| Dictionary / wordlist attacks | ✅ |
-| Custom wordlist creation | ⬜ |
-| Mask-based attacks | ⬜ |
-| Hashcat exploration | ⬜ |
+### MOHIT KUMAR
 
----
+Cybersecurity Student | NetworkWalks
 
-## 📚 Learning Resources
-
-- [Networkwalks Academy](https://www.networkwalks.com)
-- [John the Ripper Official Website](https://www.openwall.com/john/)
-- [Johnny GUI](https://openwall.info/wiki/john/johnny)
-- [Online Hash Crack — PDF Hash Extractor](https://www.onlinehashcrack.com/tools-pdf-hash-extractor.php)
-- [Kali Linux Tools](https://www.kali.org/tools/)
+**Areas of Interest:**
+- Ethical Hacking
+- Web Application Security
+- Penetration Testing
+- Network Security
+- Digital Forensics
 
 ---
 
-## 👨‍💻 About the Creator
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=rect&height=100&color=0:00D9FF,50:7B2FF7,100:FF2E63&text=MOHIT&fontSize=38&fontColor=0D1117&animation=fadeIn" width="85%"/>
-
-**Cybersecurity Learner | Ethical Hacking Enthusiast**
-
-Learning cybersecurity through hands-on labs, real-world tools, and continuous practice — one flag at a time.
-
-</div>
-
----
-
-## 🙏 Acknowledgements
-
-Huge thanks to **Waqas Karim (CCIE)** and the entire **Networkwalks Academy** team for designing practical, real-world labs that make learning cybersecurity engaging and hands-on.
-
-🔗 [www.networkwalks.com](https://www.networkwalks.com)
-
----
-
-## ⚠️ Disclaimer
-
-This repository is intended strictly for **educational purposes** within an authorized lab environment using files and tools provided by Networkwalks Academy. The techniques documented here must only be used ethically — on your own files, or in explicitly authorized testing engagements. Unauthorized use against systems or data you do not own or have permission to test is illegal.
-
----
-
-<div align="center">
-
-### 💙 LEARN • CRACK • DOCUMENT • IMPROVE
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=0:FFD23F,35:FF2E63,70:7B2FF7,100:00D9FF"/>
-
-**Made with curiosity and a passion for cybersecurity — by Mohit Kumar**
-
-</div>
+<p align="center">
+  <b>NETWORKWALKS // WEEK 04</b><br>
+  <i>Learn • Analyze • Secure</i><br><br>
+  <b>MOHIT KUMAR</b>
+</p>
