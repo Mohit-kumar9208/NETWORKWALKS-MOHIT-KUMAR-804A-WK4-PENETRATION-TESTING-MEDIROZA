@@ -99,7 +99,7 @@ Collect publicly available domain registration information.
 
 **Evidence:**
 
-![WHOIS Lookup](Evidence/01-whois.webp)
+![WHOIS Lookup](Evidences/whois.png)
 
 ---
 
@@ -125,7 +125,7 @@ Retrieve DNS information and identify the target's IPv4 address.
 
 **Evidence:**
 
-![DIG DNS Enumeration](Evidence/02-dig.webp)
+![DIG DNS Enumeration](Evidences/dig.png)
 
 ---
 
@@ -154,7 +154,7 @@ The IP address matched the result obtained through DIG.
 
 **Evidence:**
 
-![NSLOOKUP](Evidence/03-nslookup-curl-whatweb.webp)
+![NSLOOKUP](Evidences/nslookup-curl-whatweb.png)
 
 ---
 
@@ -181,7 +181,7 @@ Inspect HTTP response headers and identify publicly disclosed server information
 
 **Evidence:**
 
-![CURL HTTP Headers](Evidence/03-nslookup-curl-whatweb.webp)
+![CURL HTTP Headers](Evidences/nslookup-curl-whatweb.png)
 
 ---
 
@@ -211,7 +211,7 @@ The cURL request returned HTTP 200, while WhatWeb reported HTTP 403. This differ
 
 **Evidence:**
 
-![WhatWeb Fingerprinting](Evidence/03-nslookup-curl-whatweb.webp)
+![WhatWeb Fingerprinting](Evidences/nslookup-curl-whatweb.png)
 
 ---
 
@@ -251,15 +251,15 @@ Analyse the encryption and password protection of all three retrieved PDF docume
 
 **PDF Document 01**
 
-![PDF 01](Evidence/05-document-01.webp)
+![PDF 01](Evidences/document-01.png)
 
 **PDF Document 02**
 
-![PDF 02](Evidence/06-document-02.webp)
+![PDF 02](Evidences/document-02.png)
 
 **PDF Document 03**
 
-![PDF 03](Evidence/07-document-03.webp)
+![PDF 03](Evidences/document-03.png)
 
 ### Deliverable
 
@@ -286,19 +286,19 @@ Investigate the assigned critical information exposure on the client server.
 
 **Server Analysis**
 
-![Server Analysis](Evidence/08-server-analysis.webp)
+![Server Analysis](Evidences/server-analysis.png)
 
 **Metadata Investigation**
 
-![Metadata Analysis](Evidence/09-metadata.webp)
+![Metadata Analysis](Evidences/metadata.png)
 
 **Employee Information — Redacted**
 
-![Employee Exposure](Evidence/10-employee-exposure.webp)
+![Employee Exposure](Evidences/mployee-exposure.png)
 
 **Shareholder Information — Redacted**
 
-![Shareholder Exposure](Evidence/11-shareholder-exposure.webp)
+![Shareholder Exposure](Evidences/shareholder-exposure.png)
 
 ### Deliverable
 
